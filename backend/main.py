@@ -139,6 +139,7 @@ def burn_captions(video_path: str, srt_path: str, output_path: str):
         "ffmpeg",
         "-y",
         "-i", video_path,
+        "-preset", "fast",
         "-vf", f"subtitles='{srt_path_escaped}':force_style='FontName=Arial,FontSize=16,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=1,Shadow=0,Alignment=2,MarginV=50'",
         "-c:a", "copy",
         output_path
