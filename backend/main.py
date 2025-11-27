@@ -43,15 +43,15 @@ def extract_audio(video_path: str, audio_path: str):
     Requires ffmpeg/ffprobe in PATH.
     """
     # -y: overwrite, -vn: drop video, -ac: mono, -ar: 16kHz
-    cmd = [
+cmd = [
         "ffmpeg",
         "-y",
         "-i", video_path,
-        "-vn",
-        "-ac", "1",
-        "-ar", "16000",
-        "-acodec", "pcm_s16le",
-        audio_path,
+        # Use the 'fast' or 'veryfast' preset to speed up CPU encoding
+        "-preset", "fast", 
+        "-vf", f"subtitles='{srt_path_escaped}':force_style='FontName=Arial,FontSize=16,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BorderStyle=1,Outline=1,Shadow=0,Alignment=2,MarginV=50'",
+        "-c:a", "copy",
+        output_path
     ]
     result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     if result.returncode != 0:
